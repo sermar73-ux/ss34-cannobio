@@ -139,8 +139,9 @@ const cambiUtili = cambi.filter(c => c.giorno >= stanotte);
 
 if (cambiUtili.length) {
   const righe = cambiUtili.map(c => {
-    const quando = c.giorno === stanotte ? 'STANOTTE' : c.giorno === domani ? 'DOMANI' : nomeGiorno(c.giorno);
-    return `${quando} (${nomeGiorno(c.giorno)}): ora ${c.dopo} (era ${c.prima.toLowerCase()})`;
+    const quando = c.giorno === stanotte ? `STANOTTE (${nomeGiorno(c.giorno)})`
+      : c.giorno === domani ? `DOMANI (${nomeGiorno(c.giorno)})` : nomeGiorno(c.giorno);
+    return `${quando}: ora ${c.dopo} (era ${c.prima.toLowerCase()})`;
   });
   const urgente = cambiUtili.some(c => c.giorno === stanotte || c.giorno === domani);
   const primo = cambiUtili[0];
