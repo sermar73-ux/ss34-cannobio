@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Statale 34 Cannobio</title>
+<meta name="description" content="Calendario delle chiusure notturne della S.S. 34 a Cannobio, letto dal sito del Comune di Verbania, con avviso dei cambiamenti.">
+<meta name="theme-color" content="#f2c200">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Impianto: segnaletica di cantiere. Un cartello grande per "stanotte", sotto la striscia dei prossimi giorni, poi il calendario completo. */
+:root {
+  --bg: #f4f3ee;
+  --card: #ffffff;
+  --fg: #1d1f22;
+  --muted: #5f6368;
+  --line: #dcdad2;
+  --cantiere: #f2c200;      /* giallo dei cartelli di cantiere */
+  --cantiere-fg: #1d1f22;
+  --chiusa: #c62828;
+  --chiusa-tint: #fbe3e1;
+  --aperta: #2e7d4f;
+  --aperta-tint: #e1f1e7;
+  --altro: #8a5a00;
+  --altro-tint: #fff1cc;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --card: #1f2226; --fg: #eceae4; --muted: #a3a7ad; --line: #33373c;
+    --cantiere: #f2c200; --cantiere-fg: #15171a;
+    --chiusa: #ff6b61; --chiusa-tint: #3a1d1c; --aperta: #5fcf8e; --aperta-tint: #18301f;
+    --altro: #ffc94d; --altro-tint: #3a2f12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --card: #1f2226; --fg: #eceae4; --muted: #a3a7ad; --line: #33373c;
+  --cantiere: #f2c200; --cantiere-fg: #15171a;
+  --chiusa: #ff6b61; --chiusa-tint: #3a1d1c; --aperta: #5fcf8e; --aperta-tint: #18301f;
+  --altro: #ffc94d; --altro-tint: #3a2f12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.45 var(--font-body);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.wrap {
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 40px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+header { display: flex; align-items: center; gap: 12px; }
+.targa {
+  font: 800 20px/1 var(--font-display); letter-spacing: .02em;
+  background: var(--cantiere); color: var(--cantiere-fg);
+  border: 3px solid var(--cantiere-fg); border-radius: 6px; padding: 6px 8px 5px;
+  flex: none;
+}
+header h1 { font: 700 26px/1.05 var(--font-display); margin: 0; text-wrap: balance; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+/* cartello principale */
+.cartello {
+  border-radius: 14px; padding: 18px 18px 16px; background: var(--card);
+  border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px;
+}
+.cartello.chiusa { background: var(--chiusa-tint); border-color: var(--chiusa); }
+.cartello.aperta { background: var(--aperta-tint); border-color: var(--aperta); }
+.cartello.altro { background: var(--altro-tint); border-color: var(--altro); }
+.eyebrow { font: 600 13px/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.stato-grande { display: flex; align-items: center; gap: 14px; }
+.stato-grande svg { flex: none; width: 58px; height: 58px; }
+.stato-parola { font: 800 54px/0.95 var(--font-display); letter-spacing: .01em; }
+.chiusa .stato-parola { color: var(--chiusa); }
+.aperta .stato-parola { color: var(--aperta); }
+.altro .stato-parola { color: var(--altro); font-size: 34px; }
+.stato-dett { font-weight: 600; font-size: 17px; }
+.adesso { color: var(--muted); font-size: 15px; }
+
+/* avvisi cambiamenti */
+.avviso {
+  border-radius: 12px; padding: 14px 16px; background: var(--cantiere); color: var(--cantiere-fg);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.avviso h2 { margin: 0; font: 700 21px/1.1 var(--font-display); }
+.avviso ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.avviso .riga-btn { display: flex; justify-content: flex-end; }
+.nota {
+  border-radius: 12px; padding: 12px 14px; background: var(--card); border: 1px dashed var(--line);
+  color: var(--muted); font-size: 15px;
+}
+.nota.errore { border: 1px solid var(--chiusa); color: var(--fg); }
+
+button, .btn {
+  font: 600 15px/1 var(--font-body); border-radius: 10px; padding: 11px 14px; cursor: pointer;
+  border: 2px solid var(--fg); background: transparent; color: var(--fg); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.avviso button { border-color: var(--cantiere-fg); color: var(--cantiere-fg); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--cantiere); outline-offset: 2px; }
+button[disabled] { opacity: .5; cursor: default; }
+
+/* prossimi giorni */
+h2.sez { font: 700 20px/1.1 var(--font-display); margin: 0 0 8px; letter-spacing: .01em; }
+.prossimi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.pg {
+  border-radius: 10px; padding: 8px 2px 7px; text-align: center; background: var(--card);
+  border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; position: relative;
+}
+.pg .gs { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+.pg .gn { font: 700 22px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pg .gt { font: 700 11px/1 var(--font-body); letter-spacing: .03em; }
+.pg.chiusa { background: var(--chiusa-tint); border-color: var(--chiusa); }
+.pg.chiusa .gt { color: var(--chiusa); }
+.pg.aperta { background: var(--aperta-tint); border-color: var(--aperta); }
+.pg.aperta .gt { color: var(--aperta); }
+.pg.altro { background: var(--altro-tint); border-color: var(--altro); }
+.pg.altro .gt { color: var(--altro); }
+.pg.ignoto .gt { color: var(--muted); }
+
+/* calendario */
+.mese { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; }
+.mese h3 { margin: 0 0 8px 4px; font: 700 18px/1 var(--font-display); text-transform: uppercase; letter-spacing: .05em; }
+.griglia { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.griglia .intest { font-size: 11px; text-align: center; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 2px; }
+.cella {
+  aspect-ratio: 1 / 1; max-width: 100%; border-radius: 8px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; position: relative;
+  font-variant-numeric: tabular-nums; border: 1px solid transparent;
+}
+.cella .n { font: 700 17px/1 var(--font-display); }
+.cella .s { font: 700 9px/1 var(--font-body); letter-spacing: .02em; }
+.cella.chiusa { background: var(--chiusa-tint); }
+.cella.chiusa .s { color: var(--chiusa); }
+.cella.aperta { background: var(--aperta-tint); }
+.cella.aperta .s { color: var(--aperta); }
+.cella.altro { background: var(--altro-tint); }
+.cella.altro .s { color: var(--altro); }
+.cella.passato { opacity: .45; }
+.cella.oggi { border: 2px solid var(--fg); }
+.cambiato::after, .pg.cambiato::after {
+  content: ""; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--cantiere); border: 1.5px solid var(--cantiere-fg);
+}
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.pallino { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.storico { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.storico summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+.storico ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+
+.notifiche { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.notifiche summary { cursor: pointer; font: 700 18px/1.2 var(--font-display); }
+.notifiche-corpo { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; font-size: 15px; }
+.notifiche-corpo p, .notifiche-corpo ol { margin: 0; }
+.notifiche-corpo ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.notifiche-corpo code { font: 600 14px/1.3 ui-monospace, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+.piccolo { font-size: 13px; color: var(--muted); }
+footer { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 8px; }
+footer a { color: var(--fg); }
+@media (prefers-reduced-motion: no-preference) {
+  .gira { animation: gira 1s linear infinite; display: inline-block; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+}
+@media (max-width: 380px) {
+  .stato-parola { font-size: 44px; }
+  .pg .gt { font-size: 9px; }
+  .cella .s { font-size: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="targa" aria-hidden="true">SS 34</div>
+    <div>
+      <h1>Statale 34 a Cannobio</h1>
+      <p>Chiusure notturne del cantiere, dal sito del Comune di Verbania</p>
+    </div>
+  </header>
+
+  <section id="cartello" class="cartello" aria-live="polite">
+    <div class="eyebrow" id="cartello-quando">Stanotte</div>
+    <div class="stato-grande">
+      <span id="cartello-icona"></span>
+      <div class="stato-parola" id="cartello-parola">…</div>
+    </div>
+    <div class="stato-dett" id="cartello-dett">Sto leggendo il calendario del Comune</div>
+    <div class="adesso" id="cartello-adesso"></div>
+  </section>
+
+  <section id="avviso" class="avviso" hidden aria-live="polite">
+    <h2 id="avviso-titolo">Il Comune ha cambiato il calendario</h2>
+    <ul id="avviso-lista"></ul>
+    <div class="riga-btn"><button id="btn-visto" type="button">Ok, visto</button></div>
+  </section>
+
+  <div id="nota" class="nota" hidden></div>
+
+  <section>
+    <h2 class="sez">Prossime notti</h2>
+    <div class="prossimi" id="prossimi"></div>
+  </section>
+
+  <section>
+    <h2 class="sez">Calendario completo</h2>
+    <div id="mesi" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="legenda">
+      <span><i class="pallino" style="background:var(--chiusa)"></i>Chiusa 21:00–05:00</span>
+      <span><i class="pallino" style="background:var(--aperta)"></i>Aperta, senso unico alternato</span>
+      <span><i class="pallino" style="background:var(--cantiere);border-radius:50%"></i>Cambiato di recente</span>
+    </div>
+  </section>
+
+  <details class="notifiche" id="notifiche">
+    <summary>Avvisi sul telefono anche con l'app chiusa</summary>
+    <div class="notifiche-corpo">
+      <p>Ogni 5 minuti un controllore automatico legge il sito del Comune e, se un giorno cambia, ti manda una notifica. Per riceverla:</p>
+      <ol>
+        <li>Installa l'app gratuita <strong>ntfy</strong> dal Play Store.</li>
+        <li>Nell'app tocca <strong>+</strong> e scrivi questo nome: <code id="topic"></code></li>
+        <li>Lascia il server predefinito (ntfy.sh) e conferma.</li>
+      </ol>
+      <div class="azioni">
+        <button id="btn-copia" type="button">Copia nome</button>
+        <a class="btn" id="link-ntfy" href="#" target="_blank" rel="noopener">Apri il canale</a>
+      </div>
+      <p class="piccolo">Se la notte da stanotte o domani cambia, la notifica arriva con priorità alta.</p>
+    </div>
+  </details>
+
+  <details class="storico" id="storico" hidden>
+    <summary>Cambiamenti notati finora</summary>
+    <ul id="storico-lista"></ul>
+  </details>
+
+  <footer>
+    <div class="azioni">
+      <button id="btn-ricarica" type="button">Ricontrolla ora</button>
+      <a class="btn" id="link-comune" href="#" target="_blank" rel="noopener">Pagina del Comune</a>
+    </div>
+    <div id="info-agg"></div>
+    <div>Il calendario è quello ufficiale del Comune: questa pagina lo legge appena la apri e poi ogni minuto finché resta aperta. I cambiamenti sono confrontati con l'ultima volta che l'hai aperta su questo telefono.</div>
+  </footer>
+</div>
+
+<script>
+// Indirizzo della pagina ufficiale con il calendario
+const URL_COMUNE = 'https://www.comune.verbania.it/Novita/Comunicati/S.S.-34-a-Cannobio-il-calendario-delle-aperture-e-delle-chiusure-notturne';
+const CHIAVE = 'ss34-cannobio-v1';
+const MESI = { gennaio:1, febbraio:2, marzo:3, aprile:4, maggio:5, giugno:6, luglio:7, agosto:8, settembre:9, ottobre:10, novembre:11, dicembre:12 };
+const NOMI_MESI = ['', 'gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+document.getElementById('link-comune').href = URL_COMUNE;
+
+// ---------- utilità date (fuso orario italiano) ----------
+const pad = n => String(n).padStart(2, '0');
+function adessoRoma() {
+  const parti = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const v = t => +parti.find(p => p.type === t).value;
+  return { y: v('year'), m: v('month'), d: v('day'), h: v('hour'), min: v('minute') };
+}
+const chiave = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+function spostaGiorno(k, delta) {
+  const [y, m, d] = k.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + delta));
+  return chiave(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+}
+function dataDaChiave(k) { const [y, m, d] = k.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+const fmtLungo = k => dataDaChiave(k).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const fmtCorto = k => dataDaChiave(k).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fmtSett = k => dataDaChiave(k).toLocaleDateString('it-IT', { weekday: 'short', timeZone: 'UTC' }).replace('.', '');
+const fmtOra = ts => new Date(ts).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+// ---------- memoria locale (solo su questo telefono) ----------
+function leggiMemoria() {
+  try { return JSON.parse(localStorage.getItem(CHIAVE)) || null; } catch (e) { return null; }
+}
+function salvaMemoria(m) {
+  try { localStorage.setItem(CHIAVE, JSON.stringify(m)); } catch (e) { /* memoria non disponibile: si va avanti lo stesso */ }
+}
+
+// ---------- lettura del sito del Comune ----------
+function classifica(testo) {
+  const t = testo.toUpperCase();
+  const chiusa = /CHIUS/.test(t), aperta = /APERT/.test(t);
+  if (chiusa && !aperta) return 'chiusa';
+  if (aperta && !chiusa) return 'aperta';
+  return 'altro'; // testo diverso dal solito: lo mostro così com'è
+}
+async function leggiCalendario() {
+  const r = await fetch(URL_COMUNE, { cache: 'no-store' });
+  if (!r.ok) throw new Error('il sito del Comune ha risposto con errore ' + r.status);
+  const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+  const giorni = {};
+  for (const tab of doc.querySelectorAll('table')) {
+    const th = tab.querySelector('th');
+    if (!th) continue;
+    const m = th.textContent.trim().toLowerCase().match(/([a-z]+)\s+(\d{4})/);
+    if (!m || !MESI[m[1]]) continue;
+    const mese = MESI[m[1]], anno = +m[2];
+    for (const td of tab.querySelectorAll('td')) {
+      const tutto = td.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+      const num = tutto.match(/^(\d{1,2})\b/);
+      if (!num) continue;
+      const testo = tutto.slice(num[0].length).trim();
+      if (!testo) continue;
+      giorni[chiave(anno, mese, +num[1])] = { stato: classifica(testo), testo };
+    }
+  }
+  if (!Object.keys(giorni).length) throw new Error('nella pagina non trovo più il calendario: forse il Comune l\'ha spostato');
+  let agg = '';
+  const h = [...doc.querySelectorAll('h3, h2, div')].find(x => /^\s*Ultimo aggiornamento/i.test(x.textContent) && x.children.length <= 2);
+  if (h) agg = h.textContent.replace(/Ultimo aggiornamento:?/i, '').trim();
+  return { giorni, agg };
+}
+// Se il sito del Comune non risponde, uso la copia salvata dal controllore automatico (ogni 5 minuti)
+async function leggiConRiserva() {
+  try {
+    return { ...(await leggiCalendario()), riserva: null };
+  } catch (e) {
+    try {
+      const r = await fetch('dati/stato.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw e;
+      const s = await r.json();
+      if (!s.calendario) throw e;
+      return { giorni: s.calendario, agg: s.agg || '', riserva: { motivo: e.message, quando: s.aggiornatoIl } };
+    } catch (e2) {
+      throw e;
+    }
+  }
+}
+
+// ---------- confronto con l'ultima lettura ----------
+function confronta(vecchi, nuovi, adesso) {
+  const cambi = [];
+  const nuoviGiorni = [];
+  for (const [k, g] of Object.entries(nuovi)) {
+    const v = vecchi[k];
+    if (!v) { nuoviGiorni.push(k); continue; }
+    if (v.stato !== g.stato || v.testo !== g.testo) {
+      cambi.push({ giorno: k, prima: v.testo, dopo: g.testo, statoDopo: g.stato, quando: adesso, visto: false });
+    }
+  }
+  return { cambi, nuoviGiorni: nuoviGiorni.sort() };
+}
+
+// ---------- disegno ----------
+const ICONE = {
+  chiusa: '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c62828" stroke-width="7"/></svg>',
+  aperta: '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#c62828" stroke-width="5"/><path d="M22 44V20m-6 7 6-8 6 8" stroke="#1d1f22" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 16v24m-6-7 6 8 6-8" stroke="#c62828" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  altro: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5 57 52H3z" fill="#f2c200" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/><path d="M30 22v14" stroke="#1d1f22" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="43" r="3" fill="#1d1f22"/></svg>'
+};
+const PAROLA = { chiusa: 'CHIUSA', aperta: 'APERTA', altro: 'AVVISO' };
+const CORTO = { chiusa: 'CHIUSA', aperta: 'APERTA', altro: 'VEDI' };
+
+function disegna(mem) {
+  const now = adessoRoma();
+  const oggi = chiave(now.y, now.m, now.d);
+  // dopo mezzanotte e prima delle 5 la "notte in corso" è quella iniziata ieri sera
+  const notte = now.h < 5 ? spostaGiorno(oggi, -1) : oggi;
+  const cal = (mem && mem.calendario) || {};
+  const nonVisti = new Set(((mem && mem.cambiamenti) || []).filter(c => !c.visto).map(c => c.giorno));
+
+  // cartello principale
+  const g = cal[notte];
+  const box = document.getElementById('cartello');
+  box.className = 'cartello' + (g ? ' ' + g.stato : '');
+  document.getElementById('cartello-quando').textContent =
+    `Stanotte · da ${fmtCorto(notte)} ore 21:00 a ${fmtCorto(spostaGiorno(notte, 1))} ore 05:00`;
+  document.getElementById('cartello-icona').innerHTML = g ? ICONE[g.stato] : '';
+  document.getElementById('cartello-parola').textContent = g ? PAROLA[g.stato] : (mem ? '?' : '…');
+  document.getElementById('cartello-dett').textContent = !g
+    ? (mem ? 'Il Comune non ha ancora indicato questa notte' : 'Sto leggendo il calendario del Comune')
+    : g.stato === 'chiusa' ? 'Chiusa dalle 21:00 alle 05:00, passano solo i soccorsi'
+    : g.stato === 'aperta' ? 'Aperta tutta la notte, a senso unico alternato'
+    : 'Il Comune scrive: «' + g.testo + '»';
+  let adesso = '';
+  if (g && g.stato === 'chiusa') {
+    if (now.h >= 21 || now.h < 5) adesso = 'Adesso è chiusa: riapre alle 05:00.';
+    else adesso = `Adesso è aperta: chiude stasera alle 21:00.`;
+  } else if (g && g.stato === 'aperta') {
+    adesso = 'Adesso è aperta.';
+  }
+  document.getElementById('cartello-adesso').textContent = adesso;
+
+  // prossime 7 notti, a partire dalla notte in corso
+  const pros = document.getElementById('prossimi');
+  pros.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const k = spostaGiorno(notte, i);
+    const x = cal[k];
+    const el = document.createElement('div');
+    el.className = 'pg ' + (x ? x.stato : 'ignoto') + (nonVisti.has(k) ? ' cambiato' : '');
+    el.title = x ? `${fmtLungo(k)}: ${x.testo}` : `${fmtLungo(k)}: non ancora indicato`;
+    const [gs, gn, gt] = ['gs', 'gn', 'gt'].map(c => { const s = document.createElement('span'); s.className = c; el.appendChild(s); return s; });
+    gs.textContent = i === 0 ? 'oggi' : fmtSett(k);
+    gn.textContent = +k.slice(8);
+    gt.textContent = x ? CORTO[x.stato] : '—';
+    pros.appendChild(el);
+  }
+
+  // calendario completo, un riquadro per mese
+  const mesiBox = document.getElementById('mesi');
+  mesiBox.innerHTML = '';
+  const mesi = [...new Set(Object.keys(cal).map(k => k.slice(0, 7)))].sort();
+  for (const ym of mesi) {
+    const [y, m] = ym.split('-').map(Number);
+    const box = document.createElement('div');
+    box.className = 'mese';
+    const h3 = document.createElement('h3'); h3.textContent = `${NOMI_MESI[m]} ${y}`; box.appendChild(h3);
+    const gr = document.createElement('div'); gr.className = 'griglia';
+    for (const s of ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom']) {
+      const d = document.createElement('div'); d.className = 'intest'; d.textContent = s; gr.appendChild(d);
+    }
+    const primo = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7; // lunedì = 0
+    for (let i = 0; i < primo; i++) gr.appendChild(document.createElement('div'));
+    const giorniMese = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= giorniMese; d++) {
+      const k = chiave(y, m, d), x = cal[k];
+      const c = document.createElement('div');
+      c.className = 'cella' + (x ? ' ' + x.stato : '') + (k < notte ? ' passato' : '') + (k === notte ? ' oggi' : '') + (nonVisti.has(k) ? ' cambiato' : '');
+      c.title = x ? `${fmtLungo(k)}: ${x.testo}` : fmtLungo(k);
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = d; c.appendChild(n);
+      const s = document.createElement('span'); s.className = 's'; s.textContent = x ? CORTO[x.stato] : ''; c.appendChild(s);
+      gr.appendChild(c);
+    }
+    box.appendChild(gr);
+    mesiBox.appendChild(box);
+  }
+
+  // avviso dei cambiamenti non ancora visti
+  const cambi = ((mem && mem.cambiamenti) || []).filter(c => !c.visto);
+  const avv = document.getElementById('avviso');
+  const lista = document.getElementById('avviso-lista');
+  lista.innerHTML = '';
+  if (cambi.length || (mem && mem.nuoviNonVisti && mem.nuoviNonVisti.length)) {
+    for (const c of cambi.sort((a, b) => a.giorno.localeCompare(b.giorno))) {
+      const li = document.createElement('li');
+      const b = document.createElement('strong'); b.textContent = fmtLungo(c.giorno);
+      li.append(b, document.createTextNode(`: era ${c.prima.toLowerCase()}, ora è ${c.dopo.toLowerCase()}`));
+      lista.appendChild(li);
+    }
+    if (mem.nuoviNonVisti && mem.nuoviNonVisti.length) {
+      const nv = mem.nuoviNonVisti;
+      const li = document.createElement('li');
+      li.textContent = nv.length === 1
+        ? `Aggiunto un giorno nuovo: ${fmtLungo(nv[0])}`
+        : `Aggiunti ${nv.length} giorni nuovi, fino a ${fmtLungo(nv[nv.length - 1])}`;
+      lista.appendChild(li);
+    }
+    document.getElementById('avviso-titolo').textContent =
+      cambi.length ? 'Il Comune ha cambiato il calendario' : 'Il Comune ha allungato il calendario';
+    avv.hidden = false;
+  } else {
+    avv.hidden = true;
+  }
+
+  // storico di tutti i cambiamenti notati
+  const tutti = (mem && mem.cambiamenti) || [];
+  const st = document.getElementById('storico');
+  const sl = document.getElementById('storico-lista');
+  sl.innerHTML = '';
+  for (const c of tutti.slice().reverse().slice(0, 40)) {
+    const li = document.createElement('li');
+    li.textContent = `${fmtCorto(c.giorno)}: ${c.prima.toLowerCase()} → ${c.dopo.toLowerCase()} (notato il ${fmtOra(c.quando)})`;
+    sl.appendChild(li);
+  }
+  st.hidden = !tutti.length;
+
+  // informazioni sull'aggiornamento
+  const info = [];
+  if (mem && mem.agg) info.push(`Il Comune ha aggiornato la pagina il ${mem.agg}.`);
+  if (mem && mem.controllatoIl) info.push(`Ultimo controllo: ${fmtOra(mem.controllatoIl)}.`);
+  document.getElementById('info-agg').textContent = info.join(' ');
+}
+
+function mostraNota(testo, errore) {
+  const n = document.getElementById('nota');
+  n.textContent = testo || '';
+  n.className = 'nota' + (errore ? ' errore' : '');
+  n.hidden = !testo;
+}
+
+// ---------- ciclo principale ----------
+let inCorso = false;
+async function controlla() {
+  if (inCorso) return;
+  inCorso = true;
+  const btn = document.getElementById('btn-ricarica');
+  btn.disabled = true; btn.innerHTML = '<span class="gira">↻</span> Controllo…';
+  const mem = leggiMemoria();
+  try {
+    const { giorni, agg, riserva } = await leggiConRiserva();
+    const ora = Date.now();
+    let nuova;
+    if (!mem || !mem.calendario) {
+      nuova = { calendario: giorni, agg, controllatoIl: ora, cambiamenti: [], nuoviNonVisti: [] };
+      mostraNota('Prima apertura: ho salvato il calendario di oggi. Dalla prossima volta ti segnalo qui ogni giorno che il Comune cambia.');
+    } else {
+      const { cambi, nuoviGiorni } = confronta(mem.calendario, giorni, ora);
+      const cambiamenti = (mem.cambiamenti || []).concat(cambi).slice(-100);
+      const nuoviNonVisti = [...new Set((mem.nuoviNonVisti || []).concat(nuoviGiorni))].sort();
+      // il calendario salvato si aggiorna, ma i giorni spariti dalla pagina restano in memoria
+      nuova = { calendario: Object.assign({}, mem.calendario, giorni), agg, controllatoIl: ora, cambiamenti, nuoviNonVisti };
+      if (!cambi.length && !nuoviGiorni.length && mem.agg && agg && agg !== mem.agg) {
+        mostraNota(`Il Comune ha aggiornato la pagina (${agg}), ma il calendario è rimasto uguale.`);
+      } else {
+        mostraNota('');
+      }
+    }
+    if (riserva) {
+      mostraNota(`Il sito del Comune adesso non risponde (${riserva.motivo}). Ti mostro la copia letta dal controllore automatico` +
+        (riserva.quando ? ` il ${fmtOra(riserva.quando)}.` : '.'), true);
+    }
+    salvaMemoria(nuova);
+    disegna(nuova);
+  } catch (e) {
+    const msg = (e && e.message) || String(e);
+    mostraNota(`Non riesco a leggere il sito del Comune (${msg}). ` +
+      (mem ? `Ti mostro il calendario letto il ${fmtOra(mem.controllatoIl)}: controlla sulla pagina del Comune prima di partire.` : 'Controlla la connessione e riprova, oppure apri la pagina del Comune.'), true);
+    disegna(mem);
+  } finally {
+    inCorso = false;
+    btn.disabled = false; btn.textContent = 'Ricontrolla ora';
+  }
+}
+
+document.getElementById('btn-visto').addEventListener('click', () => {
+  const mem = leggiMemoria();
+  if (!mem) return;
+  (mem.cambiamenti || []).forEach(c => { c.visto = true; });
+  mem.nuoviNonVisti = [];
+  salvaMemoria(mem);
+  disegna(mem);
+});
+document.getElementById('btn-ricarica').addEventListener('click', controlla);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controlla(); });
+// mentre la pagina è aperta e visibile ricontrolla ogni minuto
+setInterval(() => { if (document.visibilityState === 'visible') controlla(); }, 60 * 1000);
+
+// avvisi sul telefono tramite l'app ntfy
+const TOPIC = 'ss34-cannobio-y8krbe67t';
+document.getElementById('topic').textContent = TOPIC;
+document.getElementById('link-ntfy').href = 'https://ntfy.sh/' + TOPIC;
+document.getElementById('btn-copia').addEventListener('click', async () => {
+  const b = document.getElementById('btn-copia');
+  try { await navigator.clipboard.writeText(TOPIC); b.textContent = 'Copiato'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('topic')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selezionato'; }
+  setTimeout(() => { b.textContent = 'Copia nome'; }, 2000);
+});
+
+disegna(leggiMemoria());
+controlla();
+</script>
+</body>
+</html>
