@@ -317,7 +317,12 @@ async function leggiCalendario() {
     if (!m || !MESI[m[1]]) continue;
     const mese = MESI[m[1]], anno = +m[2];
     for (const td of tab.querySelectorAll('td')) {
-      const tutto = td.textContent.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+      // nel sito il numero e lo stato sono in tag attaccati (<pre>12</pre><p>APERTA</p>):
+      // unisco i pezzi di testo con uno spazio, come fa il controllore automatico
+      const pezzi = [];
+      const tw = doc.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) pezzi.push(tw.currentNode.nodeValue);
+      const tutto = pezzi.join(' ').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
       const num = tutto.match(/^(\d{1,2})\b/);
       if (!num) continue;
       const testo = tutto.slice(num[0].length).trim();
