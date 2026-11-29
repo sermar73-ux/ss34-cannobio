@@ -1,0 +1,331 @@
+{
+ "calendario": {
+  "2026-10-12": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-13": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-14": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-15": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-16": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-17": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-18": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-19": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-20": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-21": {
+   "stato": "chiusa",
+   "testo": "CHIUSURA NOTTURNA"
+  },
+  "2026-10-22": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-23": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-24": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-25": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-10-26": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-27": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-28": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-29": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-30": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-10-31": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-01": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-02": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-03": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-04": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-05": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-06": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-07": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-08": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-09": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-10": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-11": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-12": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-13": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-14": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-15": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-16": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-17": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-18": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-19": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-20": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-21": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-22": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-23": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-24": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-25": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-26": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-11-27": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-28": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-29": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-11-30": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-01": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-02": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-03": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-04": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-05": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-06": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-07": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-08": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-09": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-10": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-11": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-12": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-13": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-14": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-15": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-16": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-17": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-18": {
+   "stato": "chiusa",
+   "testo": "CHIUSA"
+  },
+  "2026-12-19": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-20": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-21": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-22": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-23": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-24": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-25": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-26": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-27": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-28": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-29": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-30": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2026-12-31": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  }
+ },
+ "agg": "27/11/2026 15:11",
+ "aggiornatoIl": "2026-11-29T10:55:57.991Z",
+ "cambiamenti": []
+}
