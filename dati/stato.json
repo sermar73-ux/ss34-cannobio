@@ -327,12 +327,5 @@
  },
  "agg": "27/11/2026 15:11",
  "aggiornatoIl": "2026-11-29T10:56:44.911Z",
- "cambiamenti": [
-  {
-   "giorno": "2026-12-02",
-   "prima": "APERTA",
-   "dopo": "CHIUSA",
-   "quando": "2026-11-29T10:56:44.911Z"
-  }
- ]
+ "cambiamenti": []
 }
