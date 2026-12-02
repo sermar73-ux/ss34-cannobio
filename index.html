@@ -589,8 +589,34 @@ document.getElementById('btn-copia').addEventListener('click', async () => {
   setTimeout(() => { b.textContent = 'Copia nome'; }, 2000);
 });
 
+// ---------- aggiornamento automatico della webapp ----------
+// Versione di questa pagina: va cambiata a ogni modifica pubblicata.
+// Se su GitHub c'è una versione diversa, la webapp si ricarica da sola (il telefono a volte tiene la vecchia in memoria).
+const VERSIONE = '2026-12-02-3';
+let ultimoControlloVersione = 0;
+async function controllaVersione() {
+  if (Date.now() - ultimoControlloVersione < 60 * 1000) return;
+  ultimoControlloVersione = Date.now();
+  try {
+    const r = await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/const VERSIONE = '([^']+)'/);
+    if (!m || m[1] === VERSIONE) return;
+    // protezione: per ogni versione nuova provo a ricaricare una volta sola
+    let tentata = null;
+    try { tentata = sessionStorage.getItem('ss34-versione-tentata'); sessionStorage.setItem('ss34-versione-tentata', m[1]); } catch (e) {}
+    if (tentata === m[1]) return;
+    location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]));
+  } catch (e) { /* senza rete riprovo al prossimo giro */ }
+}
+// tolgo dall'indirizzo il "?v=..." usato per forzare il ricaricamento
+if (location.search) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controllaVersione(); });
+setInterval(() => { if (document.visibilityState === 'visible') controllaVersione(); }, 5 * 60 * 1000);
+
 disegna(leggiMemoria());
 controlla();
+controllaVersione();
 </script>
 </body>
 </html>
