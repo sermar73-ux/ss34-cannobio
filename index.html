@@ -592,7 +592,7 @@ document.getElementById('btn-copia').addEventListener('click', async () => {
 // ---------- aggiornamento automatico della webapp ----------
 // Versione di questa pagina: va cambiata a ogni modifica pubblicata.
 // Se su GitHub c'è una versione diversa, la webapp si ricarica da sola (il telefono a volte tiene la vecchia in memoria).
-const VERSIONE = '2026-12-02-3';
+const VERSIONE = '2026-12-02-4';
 let ultimoControlloVersione = 0;
 async function controllaVersione() {
   if (Date.now() - ultimoControlloVersione < 60 * 1000) return;
