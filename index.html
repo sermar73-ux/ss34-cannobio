@@ -232,7 +232,7 @@ footer a { color: var(--fg); }
   <details class="notifiche" id="notifiche">
     <summary>Avvisi sul telefono anche con l'app chiusa</summary>
     <div class="notifiche-corpo">
-      <p>Ogni 5 minuti un controllore automatico legge il sito del Comune e, se un giorno cambia, ti manda una notifica. Per riceverla:</p>
+      <p>Ogni 30 minuti circa un controllore automatico legge il sito del Comune e, se un giorno cambia, ti manda una notifica. Per riceverla:</p>
       <ol>
         <li>Installa l'app gratuita <strong>ntfy</strong> dal Play Store.</li>
         <li>Nell'app tocca <strong>+</strong> e scrivi questo nome: <code id="topic"></code></li>
@@ -352,7 +352,7 @@ async function leggiCalendario() {
   if (h) agg = h.textContent.replace(/Ultimo aggiornamento:?/i, '').trim();
   return { giorni, agg };
 }
-// Se il sito del Comune non risponde, uso la copia salvata dal controllore automatico (ogni 5 minuti)
+// Se il sito del Comune non risponde, uso la copia salvata dal controllore automatico (ogni 30 minuti)
 async function leggiConRiserva() {
   try {
     return { ...(await leggiCalendario()), riserva: null };

@@ -1,9 +1,9 @@
-# Controlla il calendario della S.S. 34 ogni 5 minuti e avvisa sul telefono se cambia.
+# Controlla il calendario della S.S. 34 ogni 30 minuti (ai minuti 13 e 43, fuori dall'ora di punta di GitHub) e avvisa sul telefono se cambia.
 name: Controlla calendario SS34
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,7 @@
 // Controllore automatico: legge il calendario della S.S. 34 dal sito del Comune di Verbania,
 // lo confronta con l'ultima lettura salvata in dati/stato.json e, se qualcosa cambia,
 // manda una notifica push sul telefono tramite ntfy.sh.
-// Gira su GitHub Actions ogni 5 minuti (vedi .github/workflows/controlla.yml).
+// Gira su GitHub Actions ogni 30 minuti (vedi .github/workflows/controlla.yml).
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 

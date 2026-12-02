@@ -5,4 +5,4 @@ Webapp che legge il calendario delle chiusure notturne della S.S. 34 a Cannobio 
 e segnala i cambiamenti.
 
 - Webapp: https://sermar73-ux.github.io/ss34-cannobio/
-- Controllore automatico: `.github/workflows/controlla.yml` (ogni 5 minuti) manda una notifica ntfy quando il calendario cambia.
+- Controllore automatico: `.github/workflows/controlla.yml` (ogni 30 minuti) manda una notifica ntfy quando il calendario cambia.
