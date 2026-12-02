@@ -326,242 +326,610 @@
   },
   "2027-01-01": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-02": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-03": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-04": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-05": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-06": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-07": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-08": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-09": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-10": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-11": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-12": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-13": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-14": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-15": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-16": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-17": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-18": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-19": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-20": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-21": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-22": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-23": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-24": {
    "stato": "aperta",
-   "testo": "APERTA"
-  },
-  "2027-01-25": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-01-26": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-01-27": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-01-28": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-01-29": {
-   "stato": "altro",
-   "testo": "_"
+   "testo": "✅"
   },
   "2027-01-30": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-31": {
    "stato": "aperta",
-   "testo": "APERTA"
-  },
-  "2027-02-01": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-02": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-03": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-04": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-05": {
-   "stato": "altro",
-   "testo": "_"
+   "testo": "✅"
   },
   "2027-02-06": {
    "stato": "aperta",
-   "testo": "APERTA"
-  },
-  "2027-02-07": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-08": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-09": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-10": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-11": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-12": {
-   "stato": "altro",
-   "testo": "_"
+   "testo": "✅"
   },
   "2027-02-13": {
    "stato": "aperta",
-   "testo": "APERTA"
-  },
-  "2027-02-14": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-15": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-16": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-17": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-18": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-19": {
-   "stato": "altro",
-   "testo": "_"
+   "testo": "✅"
   },
   "2027-02-20": {
    "stato": "aperta",
-   "testo": "APERTA"
-  },
-  "2027-02-21": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-22": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-23": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-24": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-25": {
-   "stato": "altro",
-   "testo": "_"
-  },
-  "2027-02-26": {
-   "stato": "altro",
-   "testo": "_"
+   "testo": "✅"
   },
   "2027-02-27": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
+  },
+  "2027-01-25": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-01-26": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-01-27": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-01-28": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-01-29": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-01": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-02": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-03": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-04": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-05": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-07": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-08": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-09": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-10": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-11": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-12": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-14": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-15": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-16": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-17": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-18": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-19": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-21": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-22": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-23": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-24": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-25": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-02-26": {
+   "stato": "chiusa",
+   "testo": "❌"
   },
   "2027-02-28": {
-   "stato": "altro",
-   "testo": "_"
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-01": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-02": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-03": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-04": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-05": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-06": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-07": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-08": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-09": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-10": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-11": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-12": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-13": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-14": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-15": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-16": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-17": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-18": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-19": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-20": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-21": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-22": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-23": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-24": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-25": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-26": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-27": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-28": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-29": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-03-30": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-03-31": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-01": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-02": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-03": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-04-04": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-05": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-06": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-07": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-08": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-09": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-10": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-04-11": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-12": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-13": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-14": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-15": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-16": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-17": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-04-18": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-19": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-20": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-21": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-22": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-23": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-24": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-04-25": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-04-26": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-27": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-28": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-29": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-04-30": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-01": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-05-02": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-03": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-04": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-05": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-06": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-07": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-08": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-05-09": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-10": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-11": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-12": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-13": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-14": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-15": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-05-16": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-17": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-18": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-19": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-20": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-21": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-22": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-05-23": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-24": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-25": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-26": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-27": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-28": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-29": {
+   "stato": "aperta",
+   "testo": "✅"
+  },
+  "2027-05-30": {
+   "stato": "chiusa",
+   "testo": "❌"
+  },
+  "2027-05-31": {
+   "stato": "chiusa",
+   "testo": "❌"
   }
  },
- "agg": "02/12/2026 07:38",
- "aggiornatoIl": "2026-12-02T10:46:19.845Z",
+ "agg": "02/12/2026 14:11",
+ "aggiornatoIl": "2026-12-02T17:23:23.116Z",
  "cambiamenti": []
 }
