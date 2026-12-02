@@ -323,9 +323,245 @@
   "2026-12-31": {
    "stato": "aperta",
    "testo": "APERTA"
+  },
+  "2027-01-01": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-02": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-03": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-04": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-05": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-06": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-07": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-08": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-09": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-10": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-11": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-12": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-13": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-14": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-15": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-16": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-17": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-18": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-19": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-20": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-21": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-22": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-23": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-24": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-25": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-01-26": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-01-27": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-01-28": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-01-29": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-01-30": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-01-31": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-02-01": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-02": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-03": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-04": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-05": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-06": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-02-07": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-08": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-09": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-10": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-11": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-12": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-13": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-02-14": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-15": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-16": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-17": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-18": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-19": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-20": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-02-21": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-22": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-23": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-24": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-25": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-26": {
+   "stato": "altro",
+   "testo": "_"
+  },
+  "2027-02-27": {
+   "stato": "aperta",
+   "testo": "APERTA"
+  },
+  "2027-02-28": {
+   "stato": "altro",
+   "testo": "_"
   }
  },
- "agg": "27/11/2026 15:11",
- "aggiornatoIl": "2026-11-29T10:56:44.911Z",
+ "agg": "02/12/2026 07:38",
+ "aggiornatoIl": "2026-12-02T10:46:19.845Z",
  "cambiamenti": []
 }
