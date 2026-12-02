@@ -291,20 +291,36 @@ const fmtOra = ts => new Date(ts).toLocaleString('it-IT', { day: 'numeric', mont
 
 // ---------- memoria locale (solo su questo telefono) ----------
 function leggiMemoria() {
-  try { return JSON.parse(localStorage.getItem(CHIAVE)) || null; } catch (e) { return null; }
+  let m;
+  try { m = JSON.parse(localStorage.getItem(CHIAVE)) || null; } catch (e) { return null; }
+  // riclassifico i giorni già salvati con la regola attuale (simboli ✅/❌) e tolgo le celle vuote
+  if (m && m.calendario) {
+    for (const [k, g] of Object.entries(m.calendario)) {
+      if (!g || typeof g.testo !== 'string' || segnaposto(g.testo)) delete m.calendario[k];
+      else g.stato = classifica(g.testo);
+    }
+  }
+  return m;
 }
 function salvaMemoria(m) {
   try { localStorage.setItem(CHIAVE, JSON.stringify(m)); } catch (e) { /* memoria non disponibile: si va avanti lo stesso */ }
 }
 
 // ---------- lettura del sito del Comune ----------
+// Il Comune scrive lo stato a parole (CHIUSA / APERTA) oppure con i simboli: ✅ = aperta, ❌ = chiusa
+const RE_CHIUSA = /CHIUS|❌|✖|✗|✘/;
+const RE_APERTA = /APERT|✅|✔|✓|☑/;
 function classifica(testo) {
   const t = testo.toUpperCase();
-  const chiusa = /CHIUS/.test(t), aperta = /APERT/.test(t);
+  const chiusa = RE_CHIUSA.test(t), aperta = RE_APERTA.test(t);
   if (chiusa && !aperta) return 'chiusa';
   if (aperta && !chiusa) return 'aperta';
   return 'altro'; // testo diverso dal solito: lo mostro così com'è
 }
+// celle ancora da compilare (es. "_"): per me il giorno non è ancora indicato
+const segnaposto = testo => /^[\s_\-–—.?]*$/.test(testo);
+// nome leggibile dello stato, anche quando il Comune usa i simboli
+const etichetta = testo => { const s = classifica(testo); return s === 'chiusa' ? 'chiusa' : s === 'aperta' ? 'aperta' : '«' + testo + '»'; };
 async function leggiCalendario() {
   const r = await fetch(URL_COMUNE, { cache: 'no-store' });
   if (!r.ok) throw new Error('il sito del Comune ha risposto con errore ' + r.status);
@@ -326,7 +342,7 @@ async function leggiCalendario() {
       const num = tutto.match(/^(\d{1,2})\b/);
       if (!num) continue;
       const testo = tutto.slice(num[0].length).trim();
-      if (!testo) continue;
+      if (segnaposto(testo)) continue;
       giorni[chiave(anno, mese, +num[1])] = { stato: classifica(testo), testo };
     }
   }
@@ -360,7 +376,8 @@ function confronta(vecchi, nuovi, adesso) {
   for (const [k, g] of Object.entries(nuovi)) {
     const v = vecchi[k];
     if (!v) { nuoviGiorni.push(k); continue; }
-    if (v.stato !== g.stato || v.testo !== g.testo) {
+    // conta lo stato, non il modo di scriverlo: "APERTA" → "✅" non è un cambiamento
+    if (v.stato !== g.stato || (g.stato === 'altro' && v.testo !== g.testo)) {
       cambi.push({ giorno: k, prima: v.testo, dopo: g.testo, statoDopo: g.stato, quando: adesso, visto: false });
     }
   }
@@ -460,7 +477,7 @@ function disegna(mem) {
     for (const c of cambi.sort((a, b) => a.giorno.localeCompare(b.giorno))) {
       const li = document.createElement('li');
       const b = document.createElement('strong'); b.textContent = fmtLungo(c.giorno);
-      li.append(b, document.createTextNode(`: era ${c.prima.toLowerCase()}, ora è ${c.dopo.toLowerCase()}`));
+      li.append(b, document.createTextNode(`: era ${etichetta(c.prima)}, ora è ${etichetta(c.dopo)}`));
       lista.appendChild(li);
     }
     if (mem.nuoviNonVisti && mem.nuoviNonVisti.length) {
@@ -485,7 +502,7 @@ function disegna(mem) {
   sl.innerHTML = '';
   for (const c of tutti.slice().reverse().slice(0, 40)) {
     const li = document.createElement('li');
-    li.textContent = `${fmtCorto(c.giorno)}: ${c.prima.toLowerCase()} → ${c.dopo.toLowerCase()} (notato il ${fmtOra(c.quando)})`;
+    li.textContent = `${fmtCorto(c.giorno)}: ${etichetta(c.prima)} → ${etichetta(c.dopo)} (notato il ${fmtOra(c.quando)})`;
     sl.appendChild(li);
   }
   st.hidden = !tutti.length;

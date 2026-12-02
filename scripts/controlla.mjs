@@ -25,14 +25,19 @@ function testoPulito(html) {
     .trim();
 }
 
-// stessa regola della webapp: CHIUSA, APERTA, oppure testo diverso dal solito
+// stessa regola della webapp: a parole (CHIUSA / APERTA) o con i simboli (✅ aperta, ❌ chiusa)
+const RE_CHIUSA = /CHIUS|❌|✖|✗|✘/;
+const RE_APERTA = /APERT|✅|✔|✓|☑/;
 function classifica(testo) {
   const t = testo.toUpperCase();
-  const chiusa = /CHIUS/.test(t), aperta = /APERT/.test(t);
+  const chiusa = RE_CHIUSA.test(t), aperta = RE_APERTA.test(t);
   if (chiusa && !aperta) return 'chiusa';
   if (aperta && !chiusa) return 'aperta';
   return 'altro';
 }
+// celle ancora da compilare (es. "_"): il giorno non è ancora indicato
+const segnaposto = testo => /^[\s_\-–—.?]*$/.test(testo);
+const etichetta = testo => { const s = classifica(testo); return s === 'chiusa' ? 'CHIUSA' : s === 'aperta' ? 'APERTA' : `«${testo}»`; };
 
 function leggiCalendario(html) {
   const giorni = {};
@@ -48,7 +53,7 @@ function leggiCalendario(html) {
       const num = tutto.match(/^(\d{1,2})\b/);
       if (!num) continue;
       const testo = tutto.slice(num[0].length).trim();
-      if (!testo) continue;
+      if (segnaposto(testo)) continue;
       giorni[chiave(anno, mese, +num[1])] = { stato: classifica(testo), testo };
     }
   }
@@ -84,7 +89,14 @@ async function notifica({ titolo, testo, priorita = 3, tag = 'construction' }) {
 }
 
 async function leggiStato() {
-  try { return JSON.parse(await readFile(FILE_STATO, 'utf8')); } catch { return null; }
+  let s;
+  try { s = JSON.parse(await readFile(FILE_STATO, 'utf8')); } catch { return null; }
+  // riclassifico i giorni già salvati con la regola attuale e tolgo le celle vuote
+  for (const [k, g] of Object.entries(s.calendario || {})) {
+    if (!g || typeof g.testo !== 'string' || segnaposto(g.testo)) delete s.calendario[k];
+    else g.stato = classifica(g.testo);
+  }
+  return s;
 }
 async function salvaStato(s) {
   await mkdir('dati', { recursive: true });
@@ -128,7 +140,8 @@ const nuovi = [];
 for (const [k, g] of Object.entries(giorni)) {
   const v = vecchio.calendario[k];
   if (!v) nuovi.push(k);
-  else if (v.stato !== g.stato || v.testo !== g.testo) cambi.push({ giorno: k, prima: v.testo, dopo: g.testo, quando: ora });
+  // conta lo stato, non il modo di scriverlo: "APERTA" → "✅" non è un cambiamento
+  else if (v.stato !== g.stato || (g.stato === 'altro' && v.testo !== g.testo)) cambi.push({ giorno: k, prima: v.testo, dopo: g.testo, quando: ora });
 }
 nuovi.sort();
 cambi.sort((a, b) => a.giorno.localeCompare(b.giorno));
@@ -141,11 +154,11 @@ if (cambiUtili.length) {
   const righe = cambiUtili.map(c => {
     const quando = c.giorno === stanotte ? `STANOTTE (${nomeGiorno(c.giorno)})`
       : c.giorno === domani ? `DOMANI (${nomeGiorno(c.giorno)})` : nomeGiorno(c.giorno);
-    return `${quando}: ora ${c.dopo} (era ${c.prima.toLowerCase()})`;
+    return `${quando}: ora ${etichetta(c.dopo)} (era ${etichetta(c.prima).toLowerCase()})`;
   });
   const urgente = cambiUtili.some(c => c.giorno === stanotte || c.giorno === domani);
   const primo = cambiUtili[0];
-  const titolo = primo.giorno === stanotte ? `SS34 stanotte: ${primo.dopo}` : 'SS34 Cannobio: calendario cambiato';
+  const titolo = primo.giorno === stanotte ? `SS34 stanotte: ${etichetta(primo.dopo)}` : 'SS34 Cannobio: calendario cambiato';
   await notifica({ titolo, testo: righe.join('\n'), priorita: urgente ? 5 : 4, tag: 'rotating_light' });
 }
 if (nuovi.length) {
