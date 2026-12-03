@@ -202,127 +202,127 @@
   },
   "2026-12-01": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-02": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-03": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-04": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-05": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-06": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-07": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-08": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-09": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-10": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-11": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-12": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-13": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-14": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-15": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-16": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-17": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-18": {
    "stato": "chiusa",
-   "testo": "CHIUSA"
+   "testo": "❌"
   },
   "2026-12-19": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-20": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-21": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-22": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-23": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-24": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-25": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-26": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-27": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-28": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-29": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-30": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2026-12-31": {
    "stato": "aperta",
-   "testo": "APERTA"
+   "testo": "✅"
   },
   "2027-01-01": {
    "stato": "aperta",
@@ -929,7 +929,7 @@
    "testo": "❌"
   }
  },
- "agg": "02/12/2026 14:11",
- "aggiornatoIl": "2026-12-02T17:23:23.116Z",
+ "agg": "03/12/2026 10:52",
+ "aggiornatoIl": "2026-12-03T19:05:11.447Z",
  "cambiamenti": []
 }
